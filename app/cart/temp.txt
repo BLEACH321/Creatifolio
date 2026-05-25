@@ -1,0 +1,3 @@
+"use client";
+
+import { useCart } from "../../context/AuthContext"; // Wait, it should be CartContext. Let me fix the import before I run it.
