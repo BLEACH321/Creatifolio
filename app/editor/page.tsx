@@ -2076,7 +2076,7 @@ function MinimalTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section id="skills" className="w-full border-t border-slate-100 pt-6 flex flex-col items-center gap-2">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-sans">Expertise</span>
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 max-w-md mt-1">
-            {data.skills.map((skill, skidx) => (
+            {data.skills.map((skill: any, skidx: number) => (
               <span key={skidx} className="text-xs text-slate-600 italic">
                 {skill}
               </span>
@@ -2378,7 +2378,7 @@ function ModernSaaSTemplate({
             Expertise
           </h2>
           <div className="flex flex-wrap gap-1.5">
-            {data.skills.map((skill, skidx) => (
+            {data.skills.map((skill: any, skidx: number) => (
               <span
                 key={skidx}
                 className="px-2.5 py-1 text-[10px] font-bold rounded-lg border border-slate-200 bg-white transition-all hover:scale-102 text-slate-700 hover:border-slate-350 shadow-sm"
@@ -2686,7 +2686,7 @@ function CreativeTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
             <h3 className="text-xl font-black text-slate-955 mt-0.5">Technological Spells</h3>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            {data.skills.map((skill, skidx) => (
+            {data.skills.map((skill: any, skidx: number) => (
               <span
                 key={skidx}
                 className="px-3 py-1.5 text-[10px] font-black rounded-xl border border-slate-250 bg-white hover:scale-105 active:scale-95 transition-transform text-slate-800 shadow-sm"
@@ -2980,7 +2980,7 @@ function NeobrutalistTemplate({ data, accentColor, spacingClass, onUpdate }: any
         <section id="skills" className="p-4 border-3 border-slate-900 bg-white shadow-[4px_4px_0px_#000000] flex flex-col gap-2 text-left">
           <h3 className="text-lg font-black uppercase text-slate-900 tracking-tight">EXPERTISE INDEX</h3>
           <div className="flex flex-wrap gap-1.5">
-            {data.skills.map((skill, skidx) => (
+            {data.skills.map((skill: any, skidx: number) => (
               <span
                 key={skidx}
                 className="px-3 py-1.5 text-[10px] font-black uppercase border-2 border-slate-900 bg-yellow-100 text-slate-900 shadow-[1px_1px_0px_#000000]"
@@ -3278,7 +3278,7 @@ function GlassmorphismTemplate({ data, accentColor, spacingClass, onUpdate }: an
         <section id="skills" className="p-4 rounded-[1.5rem] border border-white/60 bg-white/40 backdrop-blur-md shadow-md flex flex-col gap-2 text-left">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-mono">Expertise Matrix</span>
           <div className="flex flex-wrap gap-1.5">
-            {data.skills.map((skill, skidx) => (
+            {data.skills.map((skill: any, skidx: number) => (
               <span
                 key={skidx}
                 className="px-2.5 py-1 text-[10px] font-bold rounded-xl border border-white/70 bg-white/60 text-slate-700 shadow-sm hover:bg-white/85 transition-colors"
