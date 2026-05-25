@@ -1075,7 +1075,7 @@ function EditorMain() {
             {/* EDITING FORM: Education Selection */}
             {activeSection === "education" && (
               <div className="flex flex-col gap-4">
-                {(portfolioData.education || []).map((edu, idx) => (
+                {(portfolioData.education || []).map((edu: any, idx: number) => (
                   <div key={edu.id} className="p-3 border border-slate-200 rounded-xl bg-slate-50 flex flex-col gap-2 relative">
                     <button
                       onClick={() => deleteEducation(edu.id)}
@@ -1223,7 +1223,7 @@ function EditorMain() {
             {/* EDITING FORM: Testimonials Selection */}
             {activeSection === "testimonials" && (
               <div className="flex flex-col gap-4">
-                {(portfolioData.testimonials || []).map((test, idx) => (
+                {(portfolioData.testimonials || []).map((test: any, idx: number) => (
                   <div key={test.id} className="p-3 border border-slate-200 rounded-xl bg-slate-50 flex flex-col gap-2 relative">
                     <button
                       onClick={() => deleteTestimonial(test.id)}
@@ -2089,7 +2089,7 @@ function MinimalTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section id="experience" className="w-full border-t border-slate-100 pt-6 flex flex-col items-center gap-4">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-sans">Timeline</span>
           <div className="flex flex-col gap-6 w-full max-w-md text-center">
-            {data.experience.map((exp, idx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <div key={exp.id} className="flex flex-col gap-0.5 items-center">
                 {exp.logo && (
                   <div className="w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-white flex items-center justify-center grayscale my-1">
@@ -2136,7 +2136,7 @@ function MinimalTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section id="education" className="w-full border-t border-slate-100 pt-6 flex flex-col items-center gap-4">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-sans">Academics</span>
           <div className="flex flex-col gap-6 w-full max-w-md text-center">
-            {data.education.map((edu, idx) => (
+            {data.education.map((edu: any, idx: number) => (
               <div key={edu.id} className="flex flex-col gap-0.5 items-center">
                 {edu.logo && (
                   <div className="w-10 h-10 rounded-full overflow-hidden border border-slate-100 bg-white flex items-center justify-center grayscale my-1">
@@ -2174,7 +2174,7 @@ function MinimalTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section id="projects" className="w-full border-t border-slate-100 pt-6 flex flex-col items-center gap-4">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-sans">Works</span>
           <div className="flex flex-col gap-4 w-full max-w-md text-center">
-            {data.projects.map((proj) => (
+            {data.projects.map((proj: any) => (
               <div key={proj.id} className="group py-2 border-b border-slate-100 flex flex-col items-center gap-1.5 w-full">
                 {proj.image && (
                   <div className="w-full h-40 rounded border border-slate-200 overflow-hidden bg-slate-50 grayscale my-1">
@@ -2189,7 +2189,7 @@ function MinimalTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                 </p>
                 {proj.tech && proj.tech.length > 0 && (
                   <div className="flex flex-wrap justify-center gap-2 text-[9px] text-slate-450 italic font-sans font-bold">
-                    {proj.tech.map((t, tidx) => (
+                    {proj.tech.map((t: string, tidx: number) => (
                       <span key={tidx}>#{t.toLowerCase()}</span>
                     ))}
                   </div>
@@ -2204,7 +2204,7 @@ function MinimalTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section id="testimonials" className="w-full border-t border-slate-100 pt-6 flex flex-col items-center gap-4">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-sans">Endorsements</span>
           <div className="flex flex-col gap-6 w-full max-w-md text-center">
-            {data.testimonials.map((test, idx) => (
+            {data.testimonials.map((test: any, idx: number) => (
               <div key={test.id} className="flex flex-col gap-2 items-center px-4">
                 {test.avatar && (
                   <div className="w-12 h-12 rounded-full overflow-hidden border border-slate-200 shadow-sm bg-white p-0.5 grayscale">
@@ -2397,7 +2397,7 @@ function ModernSaaSTemplate({
             Timeline
           </h2>
           <div className="flex flex-col gap-5 pl-1.5 border-l border-slate-200 ml-1.5">
-            {data.experience.map((exp, idx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <div key={exp.id} className="relative pl-7 flex flex-col gap-1">
                 {exp.logo ? (
                   <div className="absolute w-6 h-6 rounded-full overflow-hidden border border-slate-200/80 bg-white flex items-center justify-center -left-[13px] top-0 shadow-sm">
@@ -2456,7 +2456,7 @@ function ModernSaaSTemplate({
             Academics
           </h2>
           <div className="flex flex-col gap-5 pl-1.5 border-l border-slate-200 ml-1.5">
-            {data.education.map((edu, idx) => (
+            {data.education.map((edu: any, idx: number) => (
               <div key={edu.id} className="relative pl-7 flex flex-col gap-0.5">
                 {edu.logo ? (
                   <div className="absolute w-6 h-6 rounded-full overflow-hidden border border-slate-200/80 bg-white flex items-center justify-center -left-[13px] top-0 shadow-sm">
@@ -2506,7 +2506,7 @@ function ModernSaaSTemplate({
             Featured Works
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.projects.map((proj) => (
+            {data.projects.map((proj: any) => (
               <div
                 key={proj.id}
                 className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col gap-2.5 text-left shadow-sm hover:scale-[1.01] hover:border-slate-350 transition-all duration-300"
@@ -2527,7 +2527,7 @@ function ModernSaaSTemplate({
                 </p>
                 {proj.tech && proj.tech.length > 0 && (
                   <div className="flex flex-wrap gap-1">
-                    {proj.tech.map((t, tidx) => (
+                    {proj.tech.map((t: string, tidx: number) => (
                       <span
                         key={tidx}
                         className="px-1.5 py-0.5 rounded text-[8px] font-bold bg-slate-50 text-slate-650 border border-slate-200/60"
@@ -2550,7 +2550,7 @@ function ModernSaaSTemplate({
             Client Endorsements
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.testimonials.map((test, idx) => (
+            {data.testimonials.map((test: any, idx: number) => (
               <div
                 key={test.id}
                 className="p-4 rounded-xl border border-slate-200 bg-white flex flex-col gap-3 text-left shadow-sm hover:scale-[1.01] hover:border-slate-350 transition-all duration-300"
@@ -2705,7 +2705,7 @@ function CreativeTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
             <h3 className="text-xl font-black text-slate-955 mt-0.5">Epic Journey</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.experience.map((exp, idx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <div key={exp.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col gap-2 relative hover:scale-[1.01] transition-transform overflow-hidden">
                 {exp.logo && (
                   <div className="absolute -right-3 -bottom-3 w-16 h-16 rounded-full overflow-hidden opacity-10 rotate-12 pointer-events-none">
@@ -2756,7 +2756,7 @@ function CreativeTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
             <h3 className="text-xl font-black text-slate-955 mt-0.5">Education Chronicles</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.education.map((edu, idx) => (
+            {data.education.map((edu: any, idx: number) => (
               <div key={edu.id} className="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col gap-2 relative hover:scale-[1.01] transition-transform overflow-hidden">
                 {edu.logo && (
                   <div className="absolute -right-3 -bottom-3 w-16 h-16 rounded-full overflow-hidden opacity-10 rotate-12 pointer-events-none">
@@ -2805,7 +2805,7 @@ function CreativeTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
             <h3 className="text-xl font-black text-slate-955 mt-0.5">Crafted Projects</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.projects.map((proj) => (
+            {data.projects.map((proj: any) => (
               <div
                 key={proj.id}
                 className="p-4 rounded-[1.5rem] border-2 border-slate-900 bg-white flex flex-col gap-3 text-left shadow-[4px_4px_0px_#1e293b] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all duration-300"
@@ -2826,7 +2826,7 @@ function CreativeTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                 </p>
                 {proj.tech && proj.tech.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1">
-                    {proj.tech.map((t, tidx) => (
+                    {proj.tech.map((t: string, tidx: number) => (
                       <span
                         key={tidx}
                         className="px-2 py-0.5 rounded-full text-[8px] font-extrabold uppercase tracking-wide bg-indigo-50 border border-indigo-200 text-indigo-700 font-mono"
@@ -2849,7 +2849,7 @@ function CreativeTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
             <h3 className="text-xl font-black text-slate-955 mt-0.5">Kind Words</h3>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.testimonials.map((test, idx) => (
+            {data.testimonials.map((test: any, idx: number) => (
               <div
                 key={test.id}
                 className="p-4 rounded-2xl border-2 border-slate-900 bg-white flex flex-col gap-3 text-left shadow-[4px_4px_0px_#1e293b] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all duration-300 relative overflow-hidden"
@@ -2996,7 +2996,7 @@ function NeobrutalistTemplate({ data, accentColor, spacingClass, onUpdate }: any
         <section id="experience" className="flex flex-col gap-4 text-left">
           <h3 className="text-lg font-black uppercase text-slate-900 tracking-tight font-mono">TIMELINE MATRIX</h3>
           <div className="flex flex-col gap-4">
-            {data.experience.map((exp, idx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <div key={exp.id} className="p-4 border-3 border-slate-900 bg-white shadow-[4px_4px_0px_#000000] flex flex-col sm:flex-row gap-4 items-start sm:items-center relative">
                 <span className="px-2 py-0.5 bg-yellow-300 border-2 border-slate-900 text-[8px] font-black uppercase tracking-wider font-mono shadow-[1px_1px_0px_#000000] shrink-0">
                   <span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -3047,7 +3047,7 @@ function NeobrutalistTemplate({ data, accentColor, spacingClass, onUpdate }: any
         <section id="education" className="flex flex-col gap-4 text-left">
           <h3 className="text-lg font-black uppercase text-slate-900 tracking-tight font-mono">ACADEMIC DOSSIER</h3>
           <div className="flex flex-col gap-4">
-            {data.education.map((edu, idx) => (
+            {data.education.map((edu: any, idx: number) => (
               <div key={edu.id} className="p-4 border-3 border-slate-900 bg-white shadow-[4px_4px_0px_#000000] flex flex-col sm:flex-row gap-4 items-start sm:items-center relative">
                 <span className="px-2 py-0.5 bg-cyan-300 border-2 border-slate-900 text-[8px] font-black uppercase tracking-wider font-mono shadow-[1px_1px_0px_#000000] shrink-0">
                   <span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -3089,7 +3089,7 @@ function NeobrutalistTemplate({ data, accentColor, spacingClass, onUpdate }: any
         <section id="projects" className="flex flex-col gap-4 text-left">
           <h3 className="text-lg font-black uppercase text-slate-900 tracking-tight">WORKS REGISTRY</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.projects.map((proj) => (
+            {data.projects.map((proj: any) => (
               <div
                 key={proj.id}
                 className="p-4 border-3 border-slate-900 bg-white shadow-[4px_4px_0px_#000000] flex flex-col gap-2.5 text-left hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all duration-200 group"
@@ -3110,7 +3110,7 @@ function NeobrutalistTemplate({ data, accentColor, spacingClass, onUpdate }: any
                 </p>
                 {proj.tech && proj.tech.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1">
-                    {proj.tech.map((t, tidx) => (
+                    {proj.tech.map((t: string, tidx: number) => (
                       <span
                         key={tidx}
                         className="px-1.5 py-0.5 rounded-none text-[8px] font-black uppercase border border-slate-900 bg-red-100 text-slate-850 font-mono"
@@ -3130,7 +3130,7 @@ function NeobrutalistTemplate({ data, accentColor, spacingClass, onUpdate }: any
         <section id="testimonials" className="flex flex-col gap-4 text-left">
           <h3 className="text-lg font-black uppercase text-slate-900 tracking-tight font-mono">VOUCH LOGS</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.testimonials.map((test, idx) => (
+            {data.testimonials.map((test: any, idx: number) => (
               <div
                 key={test.id}
                 className="p-4 border-3 border-slate-900 bg-yellow-100 shadow-[4px_4px_0px_#000000] flex flex-col gap-3 text-left relative hover:scale-[1.01] transition-transform"
@@ -3294,7 +3294,7 @@ function GlassmorphismTemplate({ data, accentColor, spacingClass, onUpdate }: an
         <section id="experience" className="flex flex-col gap-3 text-left">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-mono pl-3">Career Timeline</span>
           <div className="flex flex-col gap-3">
-            {data.experience.map((exp, idx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <div key={exp.id} className="p-4 rounded-[1.5rem] border border-white/60 bg-white/40 backdrop-blur-md shadow-md flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                 <span className="px-2.5 py-0.5 rounded-lg bg-white/70 border border-white text-[8px] font-extrabold tracking-wider text-slate-650 font-mono shadow-sm shrink-0">
                   <span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -3345,7 +3345,7 @@ function GlassmorphismTemplate({ data, accentColor, spacingClass, onUpdate }: an
         <section id="education" className="flex flex-col gap-3 text-left">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-mono pl-3">Academic Credentials</span>
           <div className="flex flex-col gap-3">
-            {data.education.map((edu, idx) => (
+            {data.education.map((edu: any, idx: number) => (
               <div key={edu.id} className="p-4 rounded-[1.5rem] border border-white/60 bg-white/40 backdrop-blur-md shadow-md flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                 <span className="px-2.5 py-0.5 rounded-lg bg-white/70 border border-white text-[8px] font-extrabold tracking-wider text-slate-650 font-mono shadow-sm shrink-0">
                   <span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -3387,7 +3387,7 @@ function GlassmorphismTemplate({ data, accentColor, spacingClass, onUpdate }: an
         <section id="projects" className="flex flex-col gap-3 text-left">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-mono pl-3">Selected Works</span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.projects.map((proj) => (
+            {data.projects.map((proj: any) => (
               <div
                 key={proj.id}
                 className="p-4 rounded-[1.5rem] border border-white/60 bg-white/40 backdrop-blur-md shadow-md flex flex-col gap-3 text-left hover:scale-[1.01] hover:bg-white/50 transition-all duration-350"
@@ -3408,7 +3408,7 @@ function GlassmorphismTemplate({ data, accentColor, spacingClass, onUpdate }: an
                 </p>
                 {proj.tech && proj.tech.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1">
-                    {proj.tech.map((t, tidx) => (
+                    {proj.tech.map((t: string, tidx: number) => (
                       <span
                         key={tidx}
                         className="px-1.5 py-0.5 rounded-lg text-[8px] font-extrabold bg-white/70 border border-white/60 text-slate-500 font-mono"
@@ -3428,7 +3428,7 @@ function GlassmorphismTemplate({ data, accentColor, spacingClass, onUpdate }: an
         <section id="testimonials" className="flex flex-col gap-3 text-left">
           <span className="text-[8px] font-extrabold uppercase tracking-widest text-slate-400 font-mono pl-3">Peer Endorsements</span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {data.testimonials.map((test, idx) => (
+            {data.testimonials.map((test: any, idx: number) => (
               <div
                 key={test.id}
                 className="p-4 rounded-[1.5rem] border border-white/60 bg-white/40 backdrop-blur-md shadow-md flex flex-col gap-3 text-left relative overflow-hidden"
@@ -3627,7 +3627,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
             {data.templateContent?.classic_skills_title || "Skills Matrix"}
           </h3>
           <div className="flex flex-wrap gap-2">
-            {(data.skills || []).map((skill, skidx) => (
+            {(data.skills || []).map((skill: any, skidx: number) => (
               <span
                 key={skidx}
                 className="px-3 py-1.5 text-[10px] font-extrabold rounded-xl border border-slate-150 bg-slate-50/50 hover:bg-white text-slate-600 transition-all hover:scale-105 shadow-sm font-mono flex items-center gap-1.5"
@@ -3644,7 +3644,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                 </span>
                 {onUpdate && (
                   <button onClick={() => {
-                    const newSkills = data.skills.filter((_, i) => i !== skidx);
+                    const newSkills = data.skills.filter((_: any, i: number) => i !== skidx);
                     onUpdate('skills', newSkills);
                   }} className="ml-1 text-slate-300 hover:text-red-500 transition-colors">
                     ×
@@ -3676,7 +3676,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="flex flex-col gap-4 relative pl-4 border-l border-slate-150 ml-2 text-left">
-            {data.experience.map((exp, eidx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <ThreeDInteractiveCard key={exp.id} className="p-4 rounded-2xl border border-slate-100 bg-white shadow-sm flex flex-col sm:flex-row gap-4 items-start sm:items-center relative">
                 {/* Node Dot */}
                 <div
@@ -3749,7 +3749,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.projects.map((proj, pidx) => (
+            {data.projects.map((proj: any, pidx: number) => (
               <ThreeDInteractiveCard
                 key={proj.id}
                 className="rounded-2xl border border-slate-150 bg-white shadow-sm flex flex-col overflow-hidden group cursor-pointer transition-shadow"
@@ -3806,7 +3806,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                   
                   {proj.tech && proj.tech.length > 0 && (
                     <div className="flex flex-wrap gap-1 mt-3">
-                      {proj.tech.map((t, idx) => (
+                      {proj.tech.map((t: string, idx: number) => (
                         <span key={idx} className="text-[8px] font-extrabold uppercase font-mono px-2 py-0.5 rounded bg-slate-50 border border-slate-100 text-slate-455">
                           {t}
                         </span>
@@ -3863,7 +3863,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="flex flex-col gap-3">
-            {data.education.map((edu, idx) => (
+            {data.education.map((edu: any, idx: number) => (
               <ThreeDInteractiveCard key={edu.id} className="p-4 rounded-2xl border border-slate-100 bg-white shadow-sm flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                 {edu.logo ? (
                   <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-100 bg-slate-50 shadow-inner flex items-center justify-center p-1">
@@ -3918,7 +3918,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.testimonials.map((test, idx) => (
+            {data.testimonials.map((test: any, idx: number) => (
               <ThreeDInteractiveCard key={test.id} className="p-4 rounded-2xl border border-slate-150 bg-white shadow-sm flex flex-col gap-3 relative">
                 <span className="absolute top-2 right-4 text-3xl font-black text-slate-100 select-none">“</span>
                 <p className="text-[11px] italic text-slate-500 leading-relaxed font-medium relative z-10">"<span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -4021,7 +4021,7 @@ function ClassicTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           <div className="max-w-4xl">
             <h2 className="text-sm font-bold tracking-widest uppercase text-slate-400 mb-12">Experience</h2>
             <div className="flex flex-col gap-10">
-              {data.experience.map((exp, idx) => (
+              {data.experience.map((exp: any, idx: number) => (
                 <div key={exp.id} className="group flex flex-col md:flex-row gap-6 md:gap-12 relative">
                   <div className="shrink-0 md:w-1/3 flex flex-col gap-3">
                     <span className="text-sm font-bold text-slate-400"><span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -4068,7 +4068,7 @@ function ClassicTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section id="projects" className={`p-12 md:p-20 border-t border-slate-100 ${spacingClass}`}>
           <h2 className="text-sm font-bold tracking-widest uppercase text-slate-400 mb-12">Featured Works</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-             {data.projects.map((proj) => (
+             {data.projects.map((proj: any) => (
                <div key={proj.id} className="group flex flex-col text-left">
                  <div className="w-full h-64 md:h-80 bg-slate-100 rounded-[1.5rem] overflow-hidden mb-8 border border-slate-200/60 shadow-sm relative">
                     {proj.image ? (
@@ -4083,7 +4083,7 @@ function ClassicTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                  <p className="text-base text-slate-600 leading-relaxed mb-6 font-medium">{proj.description}</p>
                  {proj.tech && proj.tech.length > 0 && (
                    <div className="flex flex-wrap gap-2 mb-6">
-                     {proj.tech.map(t => <span key={t} className="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full">{t}</span>)}
+                     {proj.tech.map((t: string) => <span key={t} className="text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1.5 rounded-full">{t}</span>)}
                    </div>
                  )}
                  <div className="mt-auto pt-4 flex gap-3 flex-wrap">
@@ -4231,7 +4231,7 @@ function SawadTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
       {data.projects && data.projects.length > 0 && (
         <section id="projects" className="relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
-             {data.projects.map((proj) => (
+             {data.projects.map((proj: any) => (
                <div key={proj.id} className="bg-[#0f0f0f]/90 border border-white/[0.05] shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] rounded-3xl p-3 group hover:border-white/[0.1] transition-all flex flex-col backdrop-blur-xl">
                  <div className="w-full h-56 md:h-80 rounded-2xl overflow-hidden relative mb-5 border border-white/5">
                     {proj.image ? (
@@ -4252,7 +4252,7 @@ function SawadTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                    <p className="text-white/60 text-sm leading-relaxed mb-8 flex-1 font-normal">{proj.description}</p>
                    {proj.tech && proj.tech.length > 0 && (
                      <div className="flex flex-wrap gap-2 mt-auto">
-                       {proj.tech.map((t) => (
+                       {proj.tech.map((t: string) => (
                          <span key={t} className="px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-white/70 text-[11px] font-medium tracking-wide">
                            {t}
                          </span>
@@ -4271,7 +4271,7 @@ function SawadTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section id="experience" className="bg-[#0f0f0f]/90 border border-white/[0.05] shadow-[inset_0_1px_1px_rgba(255,255,255,0.02)] rounded-3xl p-10 md:p-14 group hover:border-white/[0.1] transition-all backdrop-blur-xl relative z-10">
           <h3 className="text-white/50 text-[11px] font-medium uppercase tracking-widest mb-10">Experience</h3>
           <div className="flex flex-col gap-10">
-            {data.experience.map((exp, idx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <div key={exp.id} className="flex flex-col md:flex-row md:items-center justify-between border-b border-white/[0.05] pb-10 last:border-0 last:pb-0 gap-6">
                 <div className="flex items-center gap-6">
                    {exp.logo ? (
@@ -4434,7 +4434,7 @@ function CyberpunkTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
              <span className="w-3 h-3 bg-[#00ff41] animate-pulse"></span> SYS.EXPERIENCE
           </h2>
           <div className="flex flex-col gap-6">
-            {data.experience?.map((exp, idx) => (
+            {data.experience?.map((exp: any, idx: number) => (
               <div key={exp.id} className="text-left border-l-2 border-[#00ff41]/40 pl-4">
                 <span className="text-xs text-[#00ff41]/50 bg-[#00ff41]/10 px-2 py-1 uppercase"><span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
     if (onUpdate) {
@@ -4469,13 +4469,13 @@ function CyberpunkTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
              <span className="w-3 h-3 bg-[#00ff41] animate-pulse"></span> SYS.PROJECTS
           </h2>
           <div className="flex flex-col gap-6">
-            {data.projects?.map(proj => (
+            {data.projects?.map((proj: any) => (
               <div key={proj.id} className="text-left group relative">
                 <div className="border border-[#00ff41]/20 p-4 hover:bg-[#00ff41]/10 transition-colors">
                   <h3 className="text-lg font-bold uppercase mb-2">&gt; {proj.title}</h3>
                   <p className="text-xs text-[#00ff41]/60 mb-4">{proj.description}</p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    {proj.tech?.map(t => <span key={t} className="text-[10px] bg-[#00ff41]/20 px-1 py-0.5 uppercase">{t}</span>)}
+                    {proj.tech?.map((t: string) => <span key={t} className="text-[10px] bg-[#00ff41]/20 px-1 py-0.5 uppercase">{t}</span>)}
                   </div>
                   <a href={proj.link} className="text-xs uppercase border border-[#00ff41]/50 px-3 py-1 hover:bg-[#00ff41] hover:text-black transition-colors inline-block">INITIATE_LINK</a>
                 </div>
@@ -4531,7 +4531,7 @@ function AuroraTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         <section className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl">
           <h2 className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-8">Career Timeline</h2>
           <div className="flex flex-col gap-8">
-            {data.experience?.map((exp, idx) => (
+            {data.experience?.map((exp: any, idx: number) => (
               <div key={exp.id} className="text-left flex gap-4">
                  {exp.logo ? (
                    <img src={exp.logo} alt={exp.company} className="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0" />
@@ -4576,7 +4576,7 @@ function AuroraTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
         {/* Projects */}
         <section className="bg-white/5 border border-white/10 rounded-3xl p-8 backdrop-blur-xl flex flex-col gap-6">
           <h2 className="text-white/40 text-xs font-semibold uppercase tracking-widest mb-2">Selected Works</h2>
-          {data.projects?.map(proj => (
+          {data.projects?.map((proj: any) => (
             <div key={proj.id} className="group flex flex-col gap-4 text-left p-4 rounded-2xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/10">
               <div className="w-full h-48 rounded-xl overflow-hidden border border-white/10">
                  {proj.image ? (
@@ -4589,7 +4589,7 @@ function AuroraTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                 <h3 className="text-xl font-medium text-white mb-2">{proj.title}</h3>
                 <p className="text-sm text-white/50 font-light mb-4">{proj.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
-                  {proj.tech?.map(t => <span key={t} className="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded-md text-white/40">{t}</span>)}
+                  {proj.tech?.map((t: string) => <span key={t} className="text-xs bg-white/5 border border-white/10 px-2 py-1 rounded-md text-white/40">{t}</span>)}
                 </div>
                 <a href={proj.link} style={{ color: accentColor }} className="text-sm font-medium hover:underline inline-flex items-center gap-1">
                   Explore <ArrowUpRight className="w-4 h-4" />
@@ -4658,7 +4658,7 @@ function KineticTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
          <div id="experience" className="max-w-7xl mx-auto px-8 py-20">
             <h3 className="text-6xl font-black uppercase tracking-tighter mb-16" style={{ color: accentColor }}>Experience</h3>
             <div className="flex flex-col gap-12">
-               {data.experience.map((exp: any) => (
+               {data.experience.map((exp: any, idx: number) => (
                   <div key={exp.id} className="border-t-[4px] border-white/20 pt-8 grid grid-cols-1 md:grid-cols-3 gap-8 hover:border-white transition-colors">
                      <div>
                         <h4 className="text-3xl font-black uppercase"><span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -4702,7 +4702,7 @@ function KineticTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
          <div id="projects" className="max-w-7xl mx-auto px-8 py-20 mb-32">
             <h3 className="text-6xl font-black uppercase tracking-tighter mb-16" style={{ color: accentColor }}>Deployments</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-               {data.projects.map((proj: any) => (
+               {data.projects.map((proj: any, idx: number) => (
                   <a key={proj.id} href={proj.link} className="group block">
                      <div className="w-full h-80 bg-white/5 border-[4px] border-transparent group-hover:border-white transition-all overflow-hidden relative">
                         {proj.image ? (
@@ -4782,7 +4782,7 @@ function OrganicTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
          <div id="experience" className="max-w-4xl mx-auto px-10 py-20 relative">
             <h3 className="text-4xl italic text-[#2d2925] mb-12 text-center">My Journey</h3>
             <div className="relative border-l border-[#d5cbbd] ml-6 space-y-16">
-               {data.experience.map((exp: any) => (
+               {data.experience.map((exp: any, idx: number) => (
                   <div key={exp.id} className="relative pl-10 text-left">
                      <div className="absolute w-4 h-4 bg-[#84cc16] rounded-full -left-[8.5px] top-2" />
                      <p className="text-sm font-sans uppercase tracking-widest text-[#a89f91] mb-2"><span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -4908,7 +4908,7 @@ function RetroTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                 <div id="experience" className="relative z-10 w-full max-w-2xl text-left mt-12">
                    <h3 className="text-xl font-black uppercase mb-6 bg-cyan-400 border-[3px] border-black p-2 inline-block shadow-[4px_4px_0_#000]">Experience.log</h3>
                    <div className="flex flex-col gap-6">
-                     {data.experience.map((exp: any) => (
+                     {data.experience.map((exp: any, idx: number) => (
                        <div key={exp.id} className="bg-white border-[3px] border-black p-4 shadow-[4px_4px_0_#000]">
                          <h4 className="font-black text-xl"><span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
     if (onUpdate) {
@@ -4950,7 +4950,7 @@ function RetroTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                 <div id="projects" className="relative z-10 w-full max-w-2xl text-left mt-12">
                    <h3 className="text-xl font-black uppercase mb-6 bg-pink-500 text-white border-[3px] border-black p-2 inline-block shadow-[4px_4px_0_#000]">Projects.exe</h3>
                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                     {data.projects.map((proj: any) => (
+                     {data.projects.map((proj: any, idx: number) => (
                        <div key={proj.id} className="bg-white border-[3px] border-black shadow-[6px_6px_0_#000] overflow-hidden">
                          {proj.image ? (
                             <img src={proj.image} alt={proj.title} className="w-full h-32 object-cover border-b-[3px] border-black" />
@@ -5025,7 +5025,7 @@ function DepthTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
          <div id="experience" className="max-w-6xl mx-auto px-8 py-20 flex flex-col items-center">
            <h3 className="text-4xl font-black tracking-tight text-white/90 mb-12">Experience</h3>
            <div className="w-full max-w-3xl space-y-8">
-             {data.experience.map((exp: any) => (
+             {data.experience.map((exp: any, idx: number) => (
                 <div key={exp.id} className="rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 p-8 hover:bg-white/10 transition-colors shadow-lg">
                   <div className="flex flex-col md:flex-row justify-between md:items-center mb-4">
                      <h4 className="text-2xl font-bold text-white/90"><span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
@@ -5067,7 +5067,7 @@ function DepthTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
          <div id="projects" className="max-w-6xl mx-auto px-8 py-20 mb-20 flex flex-col items-center">
            <h3 className="text-4xl font-black tracking-tight text-white/90 mb-12">Projects</h3>
            <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
-             {data.projects.map((proj: any) => (
+             {data.projects.map((proj: any, idx: number) => (
                 <div key={proj.id} className="rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 overflow-hidden hover:scale-105 transition-transform duration-500 shadow-xl flex flex-col">
                   <div className="h-48 overflow-hidden relative">
                      {proj.image ? (
@@ -5162,7 +5162,7 @@ function EditorialTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
              <div id="experience" className="p-12 md:p-20 border-b border-[#e5e0d8]">
                 <h3 className="text-3xl italic text-[#2d2925] mb-12">Experience</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-                   {data.experience.map((exp: any) => (
+                   {data.experience.map((exp: any, idx: number) => (
                       <div key={exp.id} className="text-left">
                          <h4 className="text-xl text-[#2d2925] mb-1"><span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {
     if (onUpdate) {
@@ -5205,7 +5205,7 @@ function EditorialTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
              <div id="projects" className="p-12 md:p-20">
                 <h3 className="text-3xl italic text-[#2d2925] mb-12">Selected Works</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                   {data.projects.map((proj: any) => (
+                   {data.projects.map((proj: any, idx: number) => (
                       <div key={proj.id} className="flex flex-col gap-4">
                          <div className="w-full aspect-[4/5] bg-[#e5e0d8]/30 overflow-hidden relative">
                             {proj.image ? (

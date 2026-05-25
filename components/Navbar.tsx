@@ -27,7 +27,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navLinks = [
+  const navLinks: { name: string; href: string; hasDropdown?: boolean }[] = [
     { name: "Home", href: "/" },
     { name: "Templates", href: "/templates" },
     { name: "Features", href: "/features" },

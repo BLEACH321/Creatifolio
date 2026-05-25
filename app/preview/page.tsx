@@ -2363,7 +2363,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
             {data.templateContent?.classic_skills_title || "Skills Matrix"}
           </h3>
           <div className="flex flex-wrap gap-2">
-            {(data.skills || []).map((skill, skidx) => (
+            {(data.skills || []).map((skill: any, skidx: number) => (
               <span
                 key={skidx}
                 className="px-3 py-1.5 text-[10px] font-extrabold rounded-xl border border-slate-150 bg-slate-50/50 hover:bg-white text-slate-600 transition-all hover:scale-105 shadow-sm font-mono flex items-center gap-1.5"
@@ -2380,7 +2380,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                 </span>
                 {onUpdate && (
                   <button onClick={() => {
-                    const newSkills = data.skills.filter((_, i) => i !== skidx);
+                    const newSkills = data.skills.filter((_: any, i: number) => i !== skidx);
                     onUpdate('skills', newSkills);
                   }} className="ml-1 text-slate-300 hover:text-red-500 transition-colors">
                     ×
@@ -2412,7 +2412,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="flex flex-col gap-4 relative pl-4 border-l border-slate-150 ml-2 text-left">
-            {data.experience.map((exp, eidx) => (
+            {data.experience.map((exp: any, idx: number) => (
               <ThreeDInteractiveCard key={exp.id} className="p-4 rounded-2xl border border-slate-100 bg-white shadow-sm flex flex-col sm:flex-row gap-4 items-start sm:items-center relative">
                 {/* Node Dot */}
                 <div
@@ -2485,7 +2485,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.projects.map((proj, pidx) => (
+            {data.projects.map((proj: any, pidx: number) => (
               <ThreeDInteractiveCard
                 key={proj.id}
                 className="rounded-2xl border border-slate-150 bg-white shadow-sm flex flex-col overflow-hidden group cursor-pointer transition-shadow"
@@ -2542,7 +2542,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
                   
                   {proj.tech && proj.tech.length > 0 && (
                     <div className="flex flex-wrap gap-1 mt-3">
-                      {proj.tech.map((t, idx) => (
+                      {proj.tech.map((t: any, idx: number) => (
                         <span key={idx} className="text-[8px] font-extrabold uppercase font-mono px-2 py-0.5 rounded bg-slate-50 border border-slate-100 text-slate-455">
                           {t}
                         </span>
@@ -2599,7 +2599,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="flex flex-col gap-3">
-            {data.education.map((edu, idx) => (
+            {data.education.map((edu: any, idx: number) => (
               <ThreeDInteractiveCard key={edu.id} className="p-4 rounded-2xl border border-slate-100 bg-white shadow-sm flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                 {edu.logo ? (
                   <div className="w-10 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-100 bg-slate-50 shadow-inner flex items-center justify-center p-1">
@@ -2654,7 +2654,7 @@ function ThreeDTemplate({ data, accentColor, spacingClass, onUpdate }: any) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {data.testimonials.map((test, idx) => (
+            {data.testimonials.map((test: any, idx: number) => (
               <ThreeDInteractiveCard key={test.id} className="p-4 rounded-2xl border border-slate-150 bg-white shadow-sm flex flex-col gap-3 relative">
                 <span className="absolute top-2 right-4 text-3xl font-black text-slate-100 select-none">“</span>
                 <p className="text-[11px] italic text-slate-500 leading-relaxed font-medium relative z-10">"<span contentEditable={!!onUpdate} suppressContentEditableWarning onBlur={e => {

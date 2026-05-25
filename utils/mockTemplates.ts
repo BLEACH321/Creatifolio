@@ -60,6 +60,7 @@ export interface PortfolioData {
   }[];
   contact: {
     email: string;
+    location?: string;
     github?: string;
     linkedin?: string;
     twitter?: string;

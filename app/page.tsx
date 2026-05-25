@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { Laptop, Tablet, Smartphone, Code, Save, Zap, Image as ImageIcon, Video, FileText, Share2, Plus, Type, User, Layout, Wand2, Paintbrush, FileCode2, Sparkles, Send, CheckCircle2, Rocket, RefreshCw, X, ArrowRight, Play, ShieldAlert, Monitor, ArrowUpRight, Github, Twitter, Linkedin, ExternalLink, Package, Gem, Check, LayoutDashboard, Search, HelpCircle, Layers, Eye, Globe, ShieldCheck } from "lucide-react";
+import { Laptop, Tablet, Smartphone, Code, Save, Zap, Image as ImageIcon, Video, FileText, Share2, Plus, Type, User, Layout, Wand2, Paintbrush, FileCode2, Sparkles, Send, CheckCircle2, Rocket, RefreshCw, X, ArrowRight, Play, ShieldAlert, Monitor, ArrowUpRight, ExternalLink, Package, Gem, Check, LayoutDashboard, Search, HelpCircle, Layers, Eye, Globe, ShieldCheck } from "lucide-react";
 import { addTransaction, getUserTransactionForPlan, getUnacknowledgedApprovedTransactions, acknowledgeTransaction, Transaction } from "../services/transactionService";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "../components/Navbar";
