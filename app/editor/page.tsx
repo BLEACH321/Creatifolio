@@ -396,7 +396,10 @@ function EditorMain() {
       };
 
       saveUserPortfolio(payload);
-      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      let origin = typeof window !== "undefined" ? window.location.origin : "";
+      if (!origin || origin.includes("localhost")) {
+        origin = "https://creatifolio-git-main-sunny234416101-vceteduins-projects.vercel.app";
+      }
       setPublishedUrl(`${origin}/preview`); // Route direct link
       setPublishStep(4);
       setIsPublishing(false);
