@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Search, ShoppingBag, ChevronDown, User as UserIcon, LogOut, ShieldAlert } from "lucide-react";
+import { Search, ShoppingBag, ChevronDown, User as UserIcon, LogOut, ShieldAlert, Menu, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, logout } = useAuth();
   const { totalItems } = useCart();
 
@@ -181,9 +182,56 @@ export default function Navbar() {
               </Link>
             </>
           )}
+
+          {/* Mobile Menu Toggle */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="lg:hidden p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-all cursor-pointer"
+          >
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
 
       </div>
+
+      {/* Mobile Drawer Overlay */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-x-0 top-[64px] bottom-0 bg-white/95 backdrop-blur-xl border-t border-slate-200/50 p-6 flex flex-col gap-6 z-40 animate-in fade-in slide-in-from-top-4 duration-200">
+          <nav className="flex flex-col gap-4">
+            {navLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`text-base font-bold transition-all py-2 border-b border-slate-50 ${
+                  pathname === link.href ? "text-indigo-600" : "text-slate-650"
+                }`}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+          
+          {!user && (
+            <div className="flex flex-col gap-3 mt-auto pb-8">
+              <Link
+                href="/signin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-3 text-center text-sm font-semibold text-slate-700 hover:text-slate-950 border border-slate-200 rounded-xl"
+              >
+                Sign In
+              </Link>
+              <Link
+                href="/signup"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full py-3 text-center text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm"
+              >
+                Get Started
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 }
