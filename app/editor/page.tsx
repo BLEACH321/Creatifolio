@@ -396,7 +396,8 @@ function EditorMain() {
       };
 
       saveUserPortfolio(payload);
-      setPublishedUrl(`http://localhost:3000/preview`); // Route direct link
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      setPublishedUrl(`${origin}/preview`); // Route direct link
       setPublishStep(4);
       setIsPublishing(false);
     }, 3000);
