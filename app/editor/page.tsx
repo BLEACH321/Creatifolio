@@ -206,12 +206,12 @@ function EditorMain() {
   const handleApplyPromo = () => {
     if (!promoCode.trim()) return;
     const code = promoCode.toUpperCase();
-    if (code === "FREEACCESS" || code === "SWAYFREE") {
-      setPromoStatus({ text: "Promo code applied! Publishing with full access.", type: 'success' });
-      localStorage.setItem('ss_creatives_plan', 'Unlimited');
+    if (code === "FREEACCESS" || code === "SWAYFREE" || code === "DEPLOY3") {
+      setPromoStatus({ text: "Promo code applied! Publishing with 3-deploy free access.", type: 'success' });
+      localStorage.setItem('ss_creatives_plan', 'Promo Plan (3 Deploys Left)');
+      localStorage.setItem('ss_creatives_promo_deploys', '3');
       setTimeout(() => {
-        setSelectedPlan("Unlimited (₹0)");
-        // Try to find startPublishingProcess, wait, I can just change publishPhase to 'publishing' and publishStep to 0. Let's just assume startPublishingProcess is defined in scope because it's used on line 1617
+        setSelectedPlan("Promo Plan (₹0)");
         if (typeof startPublishingProcess === 'function') {
           startPublishingProcess();
         } else {
@@ -396,6 +396,20 @@ function EditorMain() {
       };
 
       saveUserPortfolio(payload);
+      
+      // Handle promo deploy limits
+      const promoDeploysStr = localStorage.getItem('ss_creatives_promo_deploys');
+      if (promoDeploysStr) {
+        const remaining = parseInt(promoDeploysStr, 10) - 1;
+        if (remaining <= 0) {
+          localStorage.removeItem('ss_creatives_promo_deploys');
+          localStorage.setItem('ss_creatives_plan', 'Free');
+        } else {
+          localStorage.setItem('ss_creatives_promo_deploys', remaining.toString());
+          localStorage.setItem('ss_creatives_plan', `Promo Plan (${remaining} Deploys Left)`);
+        }
+      }
+
       let origin = typeof window !== "undefined" ? window.location.origin : "";
       if (!origin || origin.includes("localhost")) {
         origin = "https://creatifolio-git-main-sunny234416101-vceteduins-projects.vercel.app";
@@ -1772,7 +1786,7 @@ function EditorMain() {
                       const amount = selectedPlan?.includes("499") ? "499" : selectedPlan?.includes("2499") ? "2499" : "999";
                       const upiLink = encodeURIComponent(`upi://pay?pa=aaryanbhoir10a@okaxis&pn=Creatifolio&cu=INR&am=${amount}`);
                       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${upiLink}`;
-                      return <Image src={qrUrl} alt="QR Code" fill className="object-cover object-center p-3" unoptimized />;
+                      return <img src={qrUrl} alt="QR Code" className="w-full h-full object-cover object-center p-3" />;
                     })()}
                   </div>
                   <p className="text-[13px] text-slate-500 font-medium tracking-wide">

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creatifolio - Premium Website Templates</title>
+  
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium CSS animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-800 font-sans min-h-screen flex flex-col overflow-x-hidden relative selection:bg-brand-500 selection:text-white">
+
+  <!-- Background Glows -->
+  <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-brand-500/10 blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-cyan-400/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 py-4 bg-white/70 backdrop-blur-md border-b border-slate-200/50">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <img src="public/logo.png" alt="Creatifolio" class="w-8 h-8 object-contain group-hover:scale-105 transition-transform" onerror="this.src='https://ui-avatars.com/api/?name=C&background=6366f1&color=fff'">
+        <span class="text-lg font-black tracking-tight text-slate-900">Creatifolio</span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#templates" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Templates</a>
+        <a href="#features" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Features</a>
+        <a href="#pricing" class="text-sm font-semibold text-slate-600 hover:text-brand-600 transition-colors">Pricing</a>
+      </nav>
+
+      <!-- CTA -->
+      <div class="flex items-center gap-4">
+        <a href="/signin" class="text-sm font-semibold text-slate-600 hover:text-slate-900">Sign In</a>
+        <a href="/signup" class="px-5 py-2.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-md shadow-brand-600/10 hover:shadow-brand-600/20 hover:scale-102 transition-all">Get Started</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-grow pt-32 pb-20">
+    <section class="max-w-7xl mx-auto px-6 text-center flex flex-col items-center gap-6 relative">
+      <span class="px-3.5 py-1 text-[10px] font-bold uppercase tracking-widest text-brand-600 bg-brand-50 rounded-full border border-brand-100/50 shadow-sm animate-pulse">
+        ✨ 1500+ Premium Portfolio Templates
+      </span>
+      
+      <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight text-slate-900 max-w-4xl leading-tight font-outfit">
+        Create Your Stunning <br>
+        <span class="bg-gradient-to-r from-brand-600 via-indigo-500 to-cyan-500 bg-clip-text text-transparent">Portfolio in Minutes</span>
+      </h1>
+      
+      <p class="text-sm sm:text-base text-slate-500 max-w-xl leading-relaxed mt-2 font-medium">
+        Choose from professionally designed templates. Personalize, customize, and launch your dream website without writing a single line of code.
+      </p>
+
+      <div class="flex gap-4 mt-4">
+        <a href="#templates" class="px-6 py-3.5 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl shadow-lg shadow-brand-600/15 hover:shadow-brand-600/25 hover:scale-103 transition-all">Explore Templates</a>
+        <a href="/signin" class="px-6 py-3.5 text-sm font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:scale-103 transition-all">Start Building</a>
+      </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="max-w-7xl mx-auto px-6 mt-32">
+      <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col gap-3 items-center">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 font-outfit">Selected Templates</h2>
+        <p class="text-sm text-slate-500 font-medium">Kickstart your career with our top layouts crafted with rich micro-animations.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Alex Morgan -->
+        <div class="group bg-white rounded-3xl border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="h-56 overflow-hidden relative bg-slate-50 border-b border-slate-100">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Alex Morgan" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <div class="p-6 flex flex-col flex-grow gap-3 text-left">
+            <span class="text-[9px] font-black uppercase text-brand-600 tracking-wider font-outfit">Developer</span>
+            <h3 class="text-lg font-black text-slate-900 leading-none">Alex Morgan</h3>
+            <p class="text-xs text-slate-500 leading-relaxed flex-grow">Clean, robust developer portfolio with terminal experience integrations.</p>
+            <a href="/editor?templateId=temp-alex" class="mt-4 w-full py-3 text-center text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors">Use Template</a>
+          </div>
+        </div>
+
+        <!-- Sawad Bento -->
+        <div class="group bg-white rounded-3xl border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="h-56 overflow-hidden relative bg-slate-50 border-b border-slate-100">
+            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80" alt="Sawad Bento" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <div class="p-6 flex flex-col flex-grow gap-3 text-left">
+            <span class="text-[9px] font-black uppercase text-brand-600 tracking-wider font-outfit">Designer</span>
+            <h3 class="text-lg font-black text-slate-900 leading-none">Sawad Bento</h3>
+            <p class="text-xs text-slate-500 leading-relaxed flex-grow">Dark bento grid framing modern layouts and structural project registries.</p>
+            <a href="/editor?templateId=temp-sawad" class="mt-4 w-full py-3 text-center text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors">Use Template</a>
+          </div>
+        </div>
+
+        <!-- Aurora SaaS -->
+        <div class="group bg-white rounded-3xl border border-slate-200/60 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="h-56 overflow-hidden relative bg-slate-50 border-b border-slate-100">
+            <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80" alt="Aurora SaaS" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          </div>
+          <div class="p-6 flex flex-col flex-grow gap-3 text-left">
+            <span class="text-[9px] font-black uppercase text-brand-600 tracking-wider font-outfit">Developer</span>
+            <h3 class="text-lg font-black text-slate-900 leading-none">Aurora SaaS</h3>
+            <p class="text-xs text-slate-500 leading-relaxed flex-grow">Aurora gradient layouts for high performance SaaS and product builders.</p>
+            <a href="/editor?templateId=temp-aurora" class="mt-4 w-full py-3 text-center text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors">Use Template</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/50 py-10 mt-32 text-center text-xs font-medium text-slate-500">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="flex items-center gap-2 font-black text-slate-850">
+        <img src="public/logo.png" alt="C" class="w-5 h-5 object-contain" onerror="this.src='https://ui-avatars.com/api/?name=C&background=6366f1&color=fff'">
+        Creatifolio
+      </span>
+      <span>© 2026 Creatifolio. All rights reserved.</span>
+    </div>
+  </footer>
+
+</body>
+</html>

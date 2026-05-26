@@ -17,9 +17,10 @@ export default function PricingPage() {
   const handleApplyPromo = () => {
     if (!promoCode.trim()) return;
     const code = promoCode.toUpperCase();
-    if (code === "FREEACCESS" || code === "SWAYFREE") {
-      setPromoStatus({ text: "Promo code applied! You now have free access to all features.", type: 'success' });
-      localStorage.setItem('ss_creatives_plan', 'Unlimited');
+    if (code === "FREEACCESS" || code === "SWAYFREE" || code === "DEPLOY3") {
+      setPromoStatus({ text: "Promo code applied! You have free access for your next 3 deploys.", type: 'success' });
+      localStorage.setItem('ss_creatives_plan', 'Promo Plan (3 Deploys Left)');
+      localStorage.setItem('ss_creatives_promo_deploys', '3');
     } else {
       setPromoStatus({ text: "Invalid promo code. Please try again.", type: 'error' });
     }

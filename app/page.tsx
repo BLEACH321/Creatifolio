@@ -924,7 +924,7 @@ export default function Home() {
                   const amount = selectedPlan?.includes("2499") ? "2499" : "999";
                   const upiLink = encodeURIComponent(`upi://pay?pa=aaryanbhoir10a@okaxis&pn=Creatifolio&cu=INR&am=${amount}`);
                   const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${upiLink}`;
-                  return <Image src={qrUrl} alt="QR Code" fill className="object-cover object-center p-3" unoptimized />;
+                  return <img src={qrUrl} alt="QR Code" className="w-full h-full object-cover object-center p-3" />;
                 })()}
               </div>
 
